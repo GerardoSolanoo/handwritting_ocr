@@ -1,0 +1,189 @@
+/* Notion-style page layout */
+
+.page {
+  max-width: 708px;
+  margin: 0 auto;
+  padding: 96px 24px 80px;
+}
+
+.page-icon {
+  font-size: 64px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  user-select: none;
+}
+
+.page-title {
+  margin: 0 0 4px;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.page-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+/* Status pill (Notion property tag) */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--callout-bg);
+  color: var(--text-secondary);
+}
+
+.status-pill[data-state='ok'] {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-pill[data-state='down'] {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Dropzone block */
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 160px;
+  padding: 24px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.1s ease, border-color 0.1s ease;
+  text-align: center;
+}
+
+.dropzone:hover {
+  background: var(--hover);
+}
+
+.dropzone[data-state='dragging'] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.dropzone[data-state='error'] {
+  border-color: var(--danger);
+}
+
+.dropzone-icon {
+  font-size: 28px;
+}
+
+.dropzone-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.dropzone-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.preview {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  margin: 16px auto 0;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  object-fit: contain;
+}
+
+/* Callout blocks (Notion callout) */
+
+.callout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 6px;
+  background: var(--callout-bg);
+}
+
+.callout[data-tone='error'] {
+  background: var(--danger-bg);
+}
+
+.callout-emoji {
+  font-size: 18px;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.callout-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.callout-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+.callout-text {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.callout[data-tone='error'] .callout-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--danger);
+}
+
+.callout-empty {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.loading-text {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 48px;
+  }
+
+  .page-title {
+    font-size: 32px;
+  }
+}
